@@ -48,6 +48,10 @@ namespace OneSpanSign.Sdk
         private VirtualRoomService virtualRoomService;
         private JsonSerializerSettings jsonSerializerSettings;
 
+        private const string SSL_CERTIFICATES_OBSOLETE_MESSAGE =
+            "Disabling TLS certificate validation is not supported. The allowAllSSLCertificates argument is ignored; " +
+            "server certificates are always validated. Use an overload without this argument.";
+
         /// <summary>
         /// ossClient constructor.
         /// Initiates service classes that can be used by the client.
@@ -74,11 +78,6 @@ namespace OneSpanSign.Sdk
         /// <param name="apiKey">The client's api key.</param>
         /// <param name="baseUrl">The staging or production url.</param>
         public OssClient(string apiKey, string baseUrl, string webpageUrl)
-            : this(apiKey, baseUrl, webpageUrl, false)
-        {
-        }
-
-        public OssClient(string apiKey, string baseUrl, string webpageUrl, Boolean allowAllSSLCertificates)
         {
             Asserts.NotEmptyOrNull(apiKey, "apiKey");
             Asserts.NotEmptyOrNull(baseUrl, "baseUrl");
@@ -88,28 +87,43 @@ namespace OneSpanSign.Sdk
 
             configureJsonSerializationSettings();
 
-            RestClient restClient = new RestClient(apiKey, allowAllSSLCertificates);
+            RestClient restClient = new RestClient(apiKey);
             init(restClient, apiKey);
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
+        public OssClient(string apiKey, string baseUrl, string webpageUrl, Boolean allowAllSSLCertificates)
+            : this(apiKey, baseUrl, webpageUrl)
+        {
+        }
+
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public OssClient(string apiKey, string baseUrl, Boolean allowAllSSLCertificates)
-            : this(apiKey, baseUrl, allowAllSSLCertificates, null)
+            : this(apiKey, baseUrl, (ProxyConfiguration) null)
         {
         }
 
         public OssClient(string apiKey, string baseUrl, ProxyConfiguration proxyConfiguration)
-            : this(apiKey, baseUrl, false, proxyConfiguration)
+            : this(apiKey, baseUrl, proxyConfiguration, new Dictionary<string, string>())
         {
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public OssClient(string apiKey, string baseUrl, bool allowAllSSLCertificates,
             ProxyConfiguration proxyConfiguration)
-            : this(apiKey, baseUrl, allowAllSSLCertificates, proxyConfiguration, new Dictionary<string, string>())
+            : this(apiKey, baseUrl, proxyConfiguration, new Dictionary<string, string>())
         {
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public OssClient(string apiKey, string baseUrl, bool allowAllSSLCertificates,
             ProxyConfiguration proxyConfiguration, IDictionary<string, string> headers)
+            : this(apiKey, baseUrl, proxyConfiguration, headers)
+        {
+        }
+
+        public OssClient(string apiKey, string baseUrl, ProxyConfiguration proxyConfiguration,
+            IDictionary<string, string> headers)
         {
             Asserts.NotEmptyOrNull(apiKey, "apiKey");
             Asserts.NotEmptyOrNull(baseUrl, "baseUrl");
@@ -118,12 +132,19 @@ namespace OneSpanSign.Sdk
 
             configureJsonSerializationSettings();
 
-            RestClient restClient = new RestClient(apiKey, allowAllSSLCertificates, proxyConfiguration, headers);
+            RestClient restClient = new RestClient(apiKey, proxyConfiguration, headers);
             init(restClient, apiKey);
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public OssClient(ApiTokenConfig apiTokenConfig, string baseUrl, bool allowAllSSLCertificates,
             ProxyConfiguration proxyConfiguration, IDictionary<string, string> headers)
+            : this(apiTokenConfig, baseUrl, proxyConfiguration, headers)
+        {
+        }
+
+        public OssClient(ApiTokenConfig apiTokenConfig, string baseUrl, ProxyConfiguration proxyConfiguration,
+            IDictionary<string, string> headers)
         {
             Asserts.NotNull(apiTokenConfig, "apiTokenConfig");
             Asserts.NotEmptyOrNull(baseUrl, "baseUrl");
@@ -132,8 +153,7 @@ namespace OneSpanSign.Sdk
 
             configureJsonSerializationSettings();
 
-            RestClient restClient =
-                new RestClient(apiTokenConfig, allowAllSSLCertificates, proxyConfiguration, headers);
+            RestClient restClient = new RestClient(apiTokenConfig, proxyConfiguration, headers);
             init(restClient, "");
         }
 

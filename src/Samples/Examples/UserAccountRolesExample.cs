@@ -26,7 +26,7 @@ namespace SDK.Examples
             const string SENDER_PERMSSION = "sender_admin.users";
             
             //Setup ossclient for role and permission enabled user
-            ossClientWithRoleAndPermission = new OssClient(props.Get("api.key.withRolesAndPermission"), props.Get("api.url"), props.Get("webpage.url"), true);
+            ossClientWithRoleAndPermission = new OssClient(props.Get("api.key.withRolesAndPermission"), props.Get("api.url"), props.Get("webpage.url"));
             senderEmail = props.Get("sender.email.withRolesAndPermission");
 
             //Get a role for specific user
