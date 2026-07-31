@@ -9,8 +9,6 @@ namespace SDK.Examples
 {
     public class ProxyConfigurationExample : SDKSample
     {
-        private bool allowAllSSLCertificates = true;
-
         private ProxyConfiguration httpProxyConfiguration, httpProxyWithCredentialsConfiguration;
 
         public OssClient ossClientWithHttpProxy, ossClientWithHttpProxyHasCredentials;
@@ -38,8 +36,8 @@ namespace SDK.Examples
                     .WithCredentials(proxyUserName, proxyPassword)
                     .Build();
 
-            ossClientWithHttpProxy = new OssClient(apiKey, apiUrl, allowAllSSLCertificates, httpProxyConfiguration);
-            ossClientWithHttpProxyHasCredentials = new OssClient(apiKey, apiUrl, allowAllSSLCertificates, httpProxyWithCredentialsConfiguration);
+            ossClientWithHttpProxy = new OssClient(apiKey, apiUrl, httpProxyConfiguration);
+            ossClientWithHttpProxyHasCredentials = new OssClient(apiKey, apiUrl, httpProxyWithCredentialsConfiguration);
         }
 
         

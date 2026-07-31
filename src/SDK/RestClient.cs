@@ -19,51 +19,57 @@ namespace OneSpanSign.Sdk
         private readonly ApiTokenConfig apiTokenConfig;
         private ApiToken apiToken;
 
-        public RestClient(string apiKey) : this(apiKey, false)
+        private const string SSL_CERTIFICATES_OBSOLETE_MESSAGE =
+            "Disabling TLS certificate validation is not supported. The allowAllSslCertificates argument is ignored; " +
+            "server certificates are always validated. Use an overload without this argument.";
+
+        public RestClient(string apiKey) : this(apiKey, (ProxyConfiguration) null)
         {
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public RestClient(string apiKey, bool allowAllSslCertificates)
-            : this(apiKey, allowAllSslCertificates, null)
+            : this(apiKey, (ProxyConfiguration) null)
         {
         }
 
         public RestClient(string apiKey, ProxyConfiguration proxyConfiguration)
-            : this(apiKey, false, proxyConfiguration)
+            : this(apiKey, proxyConfiguration, new Dictionary<string, string>())
         {
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public RestClient(string apiKey, bool allowAllSslCertificates, ProxyConfiguration proxyConfiguration)
-            : this(apiKey, allowAllSslCertificates, proxyConfiguration, new Dictionary<string, string>())
+            : this(apiKey, proxyConfiguration, new Dictionary<string, string>())
         {
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public RestClient(string apiKey, bool allowAllSslCertificates, ProxyConfiguration proxyConfiguration,
             IDictionary<string, string> headers)
+            : this(apiKey, proxyConfiguration, headers)
+        {
+        }
+
+        public RestClient(string apiKey, ProxyConfiguration proxyConfiguration, IDictionary<string, string> headers)
         {
             this.apiKey = apiKey;
             this.proxyConfiguration = proxyConfiguration;
             this.additionalHeaders = headers;
-
-            if (allowAllSslCertificates)
-            {
-                ServicePointManager.ServerCertificateValidationCallback +=
-                    (sender, cert, chain, sslPolicyErrors) => true;
-            }
         }
 
+        [Obsolete(SSL_CERTIFICATES_OBSOLETE_MESSAGE)]
         public RestClient(ApiTokenConfig apiTokenConfig, bool allowAllSslCertificates,
             ProxyConfiguration proxyConfiguration, IDictionary<string, string> headers)
+            : this(apiTokenConfig, proxyConfiguration, headers)
+        {
+        }
+
+        public RestClient(ApiTokenConfig apiTokenConfig, ProxyConfiguration proxyConfiguration,
+            IDictionary<string, string> headers)
         {
             this.proxyConfiguration = proxyConfiguration;
             additionalHeaders = headers;
-
-            if (allowAllSslCertificates)
-            {
-                ServicePointManager.ServerCertificateValidationCallback +=
-                    (sender, cert, chain, sslPolicyErrors) => true;
-            }
-
             this.apiTokenConfig = apiTokenConfig;
         }
 

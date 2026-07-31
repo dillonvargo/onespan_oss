@@ -49,12 +49,12 @@ namespace SDK.Examples
                 {
                     apiTokenConfig.TokenType = ApiTokenType.OWNER;
                 }
-                ossClient = new OssClient(apiTokenConfig, props.Get("api.url"), true, null,
+                ossClient = new OssClient(apiTokenConfig, props.Get("api.url"), null,
                     new Dictionary<string, string>());
             }
             else
             {
-                ossClient = new OssClient(props.Get("api.key"), props.Get("api.url"), props.Get("webpage.url"), true);
+                ossClient = new OssClient(props.Get("api.key"), props.Get("api.url"), props.Get("webpage.url"));
             }
 
             SetProperties();

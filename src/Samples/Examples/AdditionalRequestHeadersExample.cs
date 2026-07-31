@@ -22,7 +22,7 @@ namespace SDK.Examples
             additionalRequestHeaders.Add("customHeader3", "value3");
             additionalRequestHeaders.Add("customHeader4", "value4");
 
-            ossClient = new OssClient(props.Get("api.key"), props.Get("api.url"), true, null, additionalRequestHeaders);
+            ossClient = new OssClient(props.Get("api.key"), props.Get("api.url"), null, additionalRequestHeaders);
 
             DocumentPackage superDuperPackage = PackageBuilder.NewPackageNamed(PackageName)
                 .WithSettings(DocumentPackageSettingsBuilder.NewDocumentPackageSettings().WithInPerson())
